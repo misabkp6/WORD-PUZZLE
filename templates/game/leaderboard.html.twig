@@ -1,0 +1,120 @@
+{# Leaderboard page - shows top 10 scores #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Leaderboard - Word Puzzle{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            {# Header #}
+            <div class="text-center mb-4">
+                <h1 class="display-4">🏆 Leaderboard</h1>
+                <p class="lead text-muted">Top 10 High Scores</p>
+            </div>
+
+            {# User's rank (if on leaderboard) #}
+            {% if userRank %}
+                <div class="alert alert-success text-center mb-4">
+                    <h4 class="mb-0">
+                        🎉 You're ranked <strong>#{{ userRank }}</strong> on the leaderboard!
+                    </h4>
+                </div>
+            {% endif %}
+
+            {# Leaderboard table #}
+            <div class="card">
+                <div class="card-body p-0">
+                    {% if leaderboard is empty %}
+                        <div class="text-center p-5">
+                            <p class="text-muted">No scores yet. Be the first to play!</p>
+                            <a href="{{ path('app_game_new') }}" class="btn btn-primary">
+                                Start Game
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="text-center" style="width: 80px;">Rank</th>
+                                        <th>Player</th>
+                                        <th class="text-center">Score</th>
+                                        <th class="text-center">Words</th>
+                                        <th>Top Words</th>
+                                        <th class="text-center">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for entry in leaderboard %}
+                                        <tr {% if userRank and entry.rank == userRank %}class="table-success"{% endif %}>
+                                            {# Rank with medal icons for top 3 #}
+                                            <td class="text-center">
+                                                {% if entry.rank == 1 %}
+                                                    <span class="fs-4">🥇</span>
+                                                {% elseif entry.rank == 2 %}
+                                                    <span class="fs-4">🥈</span>
+                                                {% elseif entry.rank == 3 %}
+                                                    <span class="fs-4">🥉</span>
+                                                {% else %}
+                                                    <strong>#{{ entry.rank }}</strong>
+                                                {% endif %}
+                                            </td>
+
+                                            {# Player name #}
+                                            <td>
+                                                <strong>{{ entry.user_name }}</strong>
+                                                {% if userRank and entry.rank == userRank %}
+                                                    <span class="badge bg-success ms-2">You</span>
+                                                {% endif %}
+                                            </td>
+
+                                            {# Score #}
+                                            <td class="text-center">
+                                                <span class="badge bg-primary fs-6">{{ entry.score }}</span>
+                                            </td>
+
+                                            {# Word count #}
+                                            <td class="text-center">
+                                                {{ entry.word_count }}
+                                            </td>
+
+                                            {# Sample words (first 3) #}
+                                            <td>
+                                                <small class="text-muted">
+                                                    {% if entry.words|length > 3 %}
+                                                        {{ entry.words|slice(0, 3)|join(', ') }}...
+                                                    {% else %}
+                                                        {{ entry.words|join(', ') }}
+                                                    {% endif %}
+                                                </small>
+                                            </td>
+
+                                            {# Date #}
+                                            <td class="text-center">
+                                                <small class="text-muted">{{ entry.date }}</small>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# Back to dashboard button #}
+            <div class="text-center mt-4">
+                <a href="{{ path('app_dashboard') }}" class="btn btn-secondary">
+                    ← Back to Dashboard
+                </a>
+                {% if not userRank %}
+                    <a href="{{ path('app_game_new') }}" class="btn btn-primary">
+                        🎮 Try to Get on the Board!
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

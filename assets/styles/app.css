@@ -1,3 +1,15 @@
 body {
-    background-color: skyblue;
+    background-color: rgb(102, 157, 179);
+    /* Use Times New Roman for the entire site */
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+/* Ensure common UI elements also use Times New Roman */
+button, input, select, textarea, a, code, pre, h1, h2, h3, h4, h5, h6, .btn, .card, .table, .nav, .dropdown-menu {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+/* Make monospace blocks still readable but prefer Times for display */
+code, pre, kbd, samp {
+    font-family: "Times New Roman", Times, serif !important;
 }

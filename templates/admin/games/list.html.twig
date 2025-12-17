@@ -1,0 +1,84 @@
+{# Admin - List all games #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Games - Admin Panel{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Header #}
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>🎮 Game Management</h1>
+            <p class="text-muted">Monitor and control all game sessions</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    {# Flash messages #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Games table #}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">All Games ({{ games|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if games|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Player</th>
+                                <th>Puzzle</th>
+                                <th>Score</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for game in games %}
+                                <tr>
+                                    <td>{{ game.id }}</td>
+                                    <td>{{ game.user.name }}</td>
+                                    <td><code>{{ game.puzzleLetters }}</code></td>
+                                    <td><strong>{{ game.score }}</strong> pts</td>
+                                    <td>
+                                        {% if game.status == 'playing' %}
+                                            <span class="badge bg-warning">Playing</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Completed</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ game.createdAt|date('M d, Y H:i') }}</td>
+                                    <td>
+                                        <a href="{{ path('app_admin_game_view', {'id': game.id}) }}" 
+                                           class="btn btn-sm btn-info">View</a>
+                                        <a href="{{ path('app_admin_game_edit', {'id': game.id}) }}" 
+                                           class="btn btn-sm btn-warning">Edit</a>
+                                        <a href="{{ path('app_admin_game_delete', {'id': game.id}) }}" 
+                                           class="btn btn-sm btn-danger"
+                                           onclick="return confirm('Delete this game? This will also delete all submissions!')">
+                                           Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No games found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

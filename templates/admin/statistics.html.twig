@@ -1,0 +1,95 @@
+{# Admin - Statistics page #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Statistics - Admin Panel{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Header #}
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>📊 System Statistics</h1>
+            <p class="text-muted">Comprehensive analytics and performance metrics</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    {# Statistics cards #}
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">👥 Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                    <p class="mb-0">Registered students</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🎮 Total Games</h5>
+                    <h2>{{ total_games }}</h2>
+                    <p class="mb-0">Games played</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">✏️ Total Submissions</h5>
+                    <h2>{{ total_submissions }}</h2>
+                    <p class="mb-0">Words submitted</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Top players #}
+    <div class="card">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">🏆 Top 10 Players by Average Score</h5>
+        </div>
+        <div class="card-body">
+            {% if top_players|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player Name</th>
+                                <th>Games Played</th>
+                                <th>Average Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for player in top_players %}
+                                <tr>
+                                    <td>
+                                        {% if loop.index == 1 %}
+                                            🥇
+                                        {% elseif loop.index == 2 %}
+                                            🥈
+                                        {% elseif loop.index == 3 %}
+                                            🥉
+                                        {% else %}
+                                            {{ loop.index }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ player.name }}</td>
+                                    <td>{{ player.gameCount }}</td>
+                                    <td><strong>{{ player.avgScore|number_format(1) }}</strong> pts</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No completed games yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

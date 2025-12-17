@@ -1,0 +1,71 @@
+{# Login template - simple form for users to enter email and password #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Login - Word Puzzle Game{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            {# Show any login errors #}
+            {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            {# Login Form #}
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h2 class="mb-0">Login</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{{ path('app_login') }}">
+                        {# Email field - name must be "_username" for Symfony security #}
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input 
+                                type="email" 
+                                id="inputEmail" 
+                                name="_username" 
+                                class="form-control" 
+                                value="{{ last_email }}"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        {# Password field - name must be "_password" for Symfony security #}
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Password</label>
+                            <input 
+                                type="password" 
+                                id="inputPassword" 
+                                name="_password" 
+                                class="form-control" 
+                                required
+                            >
+                        </div>
+
+                        {# CSRF token for security #}
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        {# Submit button #}
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success btn-lg" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <p class="mb-0">
+                        Don't have an account? 
+                        <a href="{{ path('app_register') }}">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{# Home page - shown to non-logged-in users #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Home - Word Puzzle Game{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="jumbotron bg-light p-5 rounded">
+                
+                <h1 class="display-6"><div><b> WELCOME TO WORD PUZZLE  </b></div></h1>
+                <p class="lead">Test your vocabulary skills and compete with other students!</p>
+                <hr class="my-4">
+                <p>
+                    Form valid English words from a random string of letters.
+                    Each letter = 1 point. Challenge yourself and reach the leaderboard!
+                </p>
+                <div class="mt-4">
+                    {% if user %}
+                        <a class="btn btn-primary btn-lg me-2" href="{{ path('app_dashboard') }}" role="button">
+                            Go to Dashboard
+                        </a>
+                        <a class="btn btn-outline-secondary btn-lg" href="{{ path('app_logout') }}" role="button">
+                            Logout
+                        </a>
+                    {% else %}
+                        <a class="btn btn-success btn-lg me-2" href="{{ path('app_login') }}" role="button">
+                            Login
+                        </a>
+                        <a class="btn btn-success btn-lg" href="{{ path('app_register') }}" role="button">
+                            Register
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">📝 How to Play</h5>
+                    <p class="card-text">
+                        Get a random string of letters and form as many valid English words as possible.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">⭐ Earn Points</h5>
+                    <p class="card-text">
+                        Each letter in your word = 1 point. The longer the word, the more points!
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">🏆 Win Prizes</h5>
+                    <p class="card-text">
+                        Get on the leaderboard and compete with other players worldwide!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

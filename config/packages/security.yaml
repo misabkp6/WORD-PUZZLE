@@ -5,7 +5,11 @@ security:
 
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        # Load users from our database User entity
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email  # Use email as the unique identifier
 
     firewalls:
         dev:
@@ -14,18 +18,25 @@ security:
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: app_user_provider
 
-            # Activate different ways to authenticate:
-            # https://symfony.com/doc/current/security.html#the-firewall
+            # Form login - users login via form at /auth/login
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                success_handler: App\Security\LoginSuccessHandler
+                always_use_default_target_path: false
 
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
+            # Logout - clear session when user goes to /auth/logout
+            logout:
+                path: app_logout
+                target: app_login
 
-    # Note: Only the *first* matching rule is applied
+    # Access control - restrict pages to authenticated users
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/auth, roles: PUBLIC_ACCESS }  # Login/register accessible to everyone
+        - { path: ^/dashboard, roles: ROLE_STUDENT }  # Dashboard needs STUDENT role
+        - { path: ^/admin, roles: ROLE_ADMIN }  # Admin panel needs ADMIN role
 
 when@test:
     security:

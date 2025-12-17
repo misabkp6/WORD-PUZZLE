@@ -1,0 +1,115 @@
+{# Admin Dashboard - Main control panel for administrators #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard - Word Puzzle Game{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Header with admin info #}
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1> ADMIN CONTROL PANEL</h1>
+
+        </div>
+    </div>
+
+    {# Flash messages for success/error notifications #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Statistics cards #}
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">👥 Total Users</h5>
+                    <h2>{{ total_users }}</h2>
+                    <p class="mb-0">Students registered</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🎮 Total Games</h5>
+                    <h2>{{ total_games }}</h2>
+                    <p class="mb-0">Games played</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">⭐ Average Score</h5>
+                    <h2>{{ avg_score }}</h2>
+                    <p class="mb-0">Points per game</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title">🏆 Leaderboard</h5>
+                    <h2>{{ leaderboard_count }}</h2>
+                    <p class="mb-0">Top scores</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Management sections #}
+    <div class="row mb-4">
+        {# User Management #}
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">👥 User Management</h5>
+                </div>
+                <div class="card-body">
+                    <p>Control user accounts and permissions</p>
+                    
+                    <a href="{{ path('app_admin_users') }}" class="btn btn-primary">Manage Users</a>
+                </div>
+            </div>
+        </div>
+
+        {# Game Management #}
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">🎮 Game Management</h5>
+                </div>
+                <div class="card-body">
+                    <p>Monitor and control all game sessions</p>
+                    
+                    <a href="{{ path('app_admin_games') }}" class="btn btn-success">Manage Games</a>
+                </div>
+            </div>
+        </div>
+
+        {# Leaderboard Management #}
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">🏆 Leaderboard Management</h5>
+                </div>
+                <div class="card-body">
+                    <p>Control leaderboard entries and rankings</p>
+                    
+                    <a href="{{ path('app_admin_leaderboard') }}" class="btn btn-warning">Manage Leaderboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

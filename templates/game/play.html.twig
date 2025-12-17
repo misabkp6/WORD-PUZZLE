@@ -1,0 +1,138 @@
+{# Game play page - where users submit words #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Play Game - Word Puzzle{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    {# Flash messages (success/error) #}
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    {# Game status check #}
+    {% if gameData.status == 'finished' %}
+        <div class="alert alert-info">
+            This game is finished! <a href="{{ path('app_game_results', {id: game.id}) }}">View Results</a>
+        </div>
+    {% endif %}
+
+    {# Main game area #}
+    <div class="row">
+        {# Left column - Game info #}
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">🎮 Current Game</h4>
+                </div>
+                <div class="card-body">
+                    {# Puzzle letters - BIG display #}
+                    <div class="text-center mb-4">
+                        <p class="text-muted mb-1">Your Letters:</p>
+                        <h1 class="display-3 fw-bold text-success">
+                            {{ gameData.available_letters }}
+                        </h1>
+                        <p class="text-muted">{{ gameData.available_letters|length }} letters remaining</p>
+                    </div>
+
+                    {# Score display #}
+                    <div class="text-center mb-3">
+                        <h3>Score: <span class="badge bg-success">{{ gameData.score }}</span></h3>
+                        <p class="text-muted">Words: {{ gameData.word_count }}</p>
+                    </div>
+
+                    {# Word submission form - only if game is playable #}
+                    {% if gameData.is_playable %}
+                        <form method="post" action="{{ path('app_game_play', {id: game.id}) }}">
+                            <div class="mb-3">
+                                <label for="word" class="form-label">Enter a word:</label>
+                                <input 
+                                    type="text" 
+                                    id="word" 
+                                    name="word" 
+                                    class="form-control form-control-lg text-uppercase" 
+                                    placeholder="Type your word here"
+                                    required
+                                    autofocus
+                                    pattern="[A-Za-z]{3,}"
+                                    title="Word must be at least 3 letters"
+                                >
+                                <small class="form-text text-muted">
+                                    Minimum 3 letters. Each letter = 1 point.
+                                </small>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    Submit Word
+                                </button>
+                            </div>
+                        </form>
+
+                        {# End game button #}
+                        <form method="post" action="{{ path('app_game_end', {id: game.id}) }}" class="mt-3">
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-danger" 
+                                    onclick="return confirm('Are you sure you want to end this game?')">
+                                    End Game
+                                </button>
+                            </div>
+                        </form>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            No more letters available! 
+                            <a href="{{ path('app_game_results', {id: game.id}) }}">View Results</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# Right column - Words submitted #}
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">✅ Words Submitted ({{ gameData.word_count }})</h5>
+                </div>
+                <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                    {% if gameData.words is empty %}
+                        <p class="text-muted text-center">No words submitted yet. Start typing!</p>
+                    {% else %}
+                        <div class="list-group">
+                            {% for word in gameData.words %}
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>
+                                        <strong>{{ word.word }}</strong>
+                                        <small class="text-muted">({{ word.time }})</small>
+                                    </span>
+                                    <span class="badge bg-primary rounded-pill">{{ word.points }} pts</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# Game rules #}
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6 class="mb-0">📖 Rules</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="small mb-0">
+                        <li>Form valid English words from the letters shown</li>
+                        <li>Each letter = 1 point</li>
+                        <li>Letters can only be used once</li>
+                        <li>Minimum word length: 3 letters</li>
+                        <li>No duplicate words allowed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

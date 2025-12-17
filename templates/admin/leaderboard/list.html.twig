@@ -1,0 +1,96 @@
+{# Admin - Manage leaderboard #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Leaderboard - Admin Panel{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Header #}
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>🏆 Leaderboard Management</h1>
+            <p class="text-muted">Control leaderboard entries and rankings</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+            {% if entries|length > 0 %}
+                <a href="{{ path('app_admin_leaderboard_clear') }}" 
+                   class="btn btn-danger"
+                   onclick="return confirm('Are you sure you want to clear the ENTIRE leaderboard? This cannot be undone!')">
+                   Clear All
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    {# Flash messages #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Leaderboard table #}
+    <div class="card">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">Leaderboard Entries ({{ entries|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if entries|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Score</th>
+                                <th>Words</th>
+                                <th>Sample Words</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in entries %}
+                                <tr>
+                                    <td>
+                                        {% if loop.index == 1 %}
+                                            🥇
+                                        {% elseif loop.index == 2 %}
+                                            🥈
+                                        {% elseif loop.index == 3 %}
+                                            🥉
+                                        {% else %}
+                                            {{ loop.index }}
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ entry.user.name }}</td>
+                                    <td><strong>{{ entry.totalScore }}</strong> pts</td>
+                                    <td>{{ entry.wordCount }}</td>
+                                    <td class="text-muted">{{ entry.wordsAsString|slice(0, 50) }}...</td>
+                                    <td>{{ entry.createdAt|date('M d, Y') }}</td>
+                                    <td>
+                                        <a href="{{ path('app_admin_leaderboard_edit', {'id': entry.id}) }}" 
+                                           class="btn btn-sm btn-warning">Edit</a>
+                                        <a href="{{ path('app_admin_leaderboard_delete', {'id': entry.id}) }}" 
+                                           class="btn btn-sm btn-danger"
+                                           onclick="return confirm('Delete this leaderboard entry?')">
+                                           Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <h5>No Leaderboard Entries</h5>
+                    <p>The leaderboard is empty. Entries will appear when students complete games with scores high enough to make the top 10.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

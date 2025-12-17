@@ -1,0 +1,57 @@
+{# Admin - Edit game score #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Game - Admin Panel{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Header #}
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>✏️ Edit Game Score</h1>
+            <p class="text-muted">Modify game score manually</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('app_admin_games') }}" class="btn btn-secondary">← Back to Games</a>
+        </div>
+    </div>
+
+    {# Edit form #}
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">Game #{{ game.id }}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>Player:</strong> {{ game.user.name }}<br>
+                        <strong>Puzzle:</strong> <code>{{ game.puzzleLetters }}</code><br>
+                        <strong>Current Score:</strong> {{ game.score }} points<br>
+                        <strong>Words Submitted:</strong> {{ game.submissions|length }}
+                    </div>
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label for="score" class="form-label">New Score *</label>
+                            <input type="number" 
+                                   class="form-control" 
+                                   id="score" 
+                                   name="score" 
+                                   value="{{ game.score }}"
+                                   min="0"
+                                   required>
+                            <small class="text-muted">Enter the new score for this game</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg">Update Score</button>
+                            <a href="{{ path('app_admin_games') }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

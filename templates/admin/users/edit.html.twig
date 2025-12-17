@@ -1,0 +1,86 @@
+{# Admin - Edit user #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit User - Admin Panel{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Header #}
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>✏️ Edit User</h1>
+            <p class="text-muted">Update user account information</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('app_admin_users') }}" class="btn btn-secondary">← Back to Users</a>
+        </div>
+    </div>
+
+    {# Edit user form #}
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">User Information - ID: {{ user.id }}</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {# Name field #}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="name" 
+                                   name="name" 
+                                   value="{{ user.name }}"
+                                   required>
+                        </div>
+
+                        {# Email field #}
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" 
+                                   class="form-control" 
+                                   id="email" 
+                                   name="email" 
+                                   value="{{ user.email }}"
+                                   required>
+                        </div>
+
+                        {# Password field #}
+                        <div class="mb-3">
+                            <label for="password" class="form-label">New Password</label>
+                            <input type="password" 
+                                   class="form-control" 
+                                   id="password" 
+                                   name="password" 
+                                   minlength="6">
+                            <small class="text-muted">Leave empty to keep current password</small>
+                        </div>
+
+                        {# Role selection #}
+                        <div class="mb-3">
+                            <label for="role" class="form-label">Role *</label>
+                            <select class="form-select" id="role" name="role" required>
+                                <option value="STUDENT" {% if user.isStudent() %}selected{% endif %}>Student</option>
+                                <option value="ADMIN" {% if user.isAdmin() %}selected{% endif %}>Admin</option>
+                            </select>
+                        </div>
+
+                        {# User metadata #}
+                        <div class="alert alert-info">
+                            <strong>Account created:</strong> {{ user.createdAt|date('F j, Y \\a\\t g:i A') }}
+                        </div>
+
+                        {# Submit button #}
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg">Update User</button>
+                            <a href="{{ path('app_admin_users') }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

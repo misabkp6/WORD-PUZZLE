@@ -1,0 +1,14 @@
+{# Admin dashboard - redirect to new admin controller #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Redirecting...{% endblock %}
+
+{% block body %}
+<script>
+    // Redirect to new admin dashboard
+    window.location.href = "{{ path('app_admin_dashboard') }}";
+</script>
+<div class="container mt-5 text-center">
+    <h3>Redirecting to Admin Panel...</h3>
+</div>
+{% endblock %}

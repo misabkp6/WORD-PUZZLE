@@ -1,0 +1,94 @@
+{# Admin - List all users #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Users - Admin Panel{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Header #}
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>👥 User Management</h1>
+            <p class="text-muted">View, edit, and delete user accounts</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('app_admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+            <a href="{{ path('app_admin_user_create') }}" class="btn btn-primary">+ Create User</a>
+        </div>
+    </div>
+
+    {# Flash messages #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Users table #}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">All Users ({{ users|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if users|length > 0 %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                                <tr {% if user.id == app.user.id %}class="table-primary"{% endif %}>
+                                    <td>{{ user.id }}</td>
+                                    <td>
+                                        {{ user.name }}
+                                        {% if user.id == app.user.id %}
+                                            <span class="badge bg-success">You</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        {% if user.isAdmin() %}
+                                            <span class="badge bg-danger">ADMIN</span>
+                                        {% else %}
+                                            <span class="badge bg-info">STUDENT</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ user.createdAt|date('M d, Y') }}</td>
+                                    <td>
+                                        <a href="{{ path('app_admin_user_edit', {'id': user.id}) }}" 
+                                           class="btn btn-sm btn-warning">Edit</a>
+                                        {% if user.id != app.user.id %}
+                                            <a href="{{ path('app_admin_user_delete', {'id': user.id}) }}" 
+                                               class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Are you sure you want to delete {{ user.name }}? This will also delete all their games and submissions!')">
+                                               Delete
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No users found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

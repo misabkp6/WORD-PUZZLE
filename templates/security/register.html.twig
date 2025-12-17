@@ -1,0 +1,101 @@
+{# Register template - form to create new student account #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Register - Word Puzzle Game{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            {# Show flash messages (success or error) #}
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {# Registration Form #}
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h2 class="mb-0">Create Account</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{{ path('app_register') }}">
+                        {# Name field #}
+                        <div class="mb-3">
+                            <label for="inputName" class="form-label">Full Name</label>
+                            <input 
+                                type="text" 
+                                id="inputName" 
+                                name="name" 
+                                class="form-control" 
+                                placeholder="John Doe"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        {# Email field #}
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input 
+                                type="email" 
+                                id="inputEmail" 
+                                name="email" 
+                                class="form-control" 
+                                placeholder="john@example.com"
+                                required
+                            >
+                        </div>
+
+                        {# Password field #}
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Password</label>
+                            <input 
+                                type="password" 
+                                id="inputPassword" 
+                                name="password" 
+                                class="form-control" 
+                                placeholder="At least 6 characters"
+                                required
+                            >
+                            <small class="form-text text-muted">
+                                Password must be at least 6 characters long
+                            </small>
+                        </div>
+
+                        {# Confirm Password field #}
+                        <div class="mb-3">
+                            <label for="inputPasswordConfirm" class="form-label">Confirm Password</label>
+                            <input 
+                                type="password" 
+                                id="inputPasswordConfirm" 
+                                name="password_confirm" 
+                                class="form-control" 
+                                placeholder="Re-enter password"
+                                required
+                            >
+                        </div>
+
+                        {# Submit button #}
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success btn-lg" type="submit">
+                                Register
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <p class="mb-0">
+                        Already have an account? 
+                        <a href="{{ path('app_login') }}">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
